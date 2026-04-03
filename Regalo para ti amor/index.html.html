@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amada Andrea</title>
+    <style>
+        :root {
+            --romance: #ff4d6d;
+            --dorado: #ffeb3b;
+            --blanco: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #000;
+            background-size: cover;
+            background-position: center;
+            transition: background-image 1.2s ease-in-out;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            text-align: center;
+            color: white;
+        }
+
+        .capa-oscura {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        #contenido {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            width: 90%;
+        }
+
+        #contador {
+            font-size: 5rem;
+            font-weight: bold;
+            color: var(--blanco);
+            text-shadow: 0 0 15px var(--romance);
+            margin: 0;
+        }
+
+        h1 { font-size: 2rem; margin-bottom: 5px; text-shadow: 2px 2px 4px #000; font-style: italic; }
+        
+        #subtitulo { font-size: 1.4rem; color: var(--dorado); height: 30px; margin-top: 5px; font-weight: bold; }
+
+        /* Estilo para el "Te Amo" que crece */
+        #mensaje-amor {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--romance);
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            opacity: 0;
+            transition: all 0.8s ease;
+            pointer-events: none;
+            z-index: 3;
+            width: 100%;
+        }
+
+        button {
+            padding: 15px 45px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background: linear-gradient(45deg, #ff4d6d, #ff758c);
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(255, 77, 109, 0.5);
+            transition: 0.3s;
+        }
+
+        button:hover { transform: scale(1.1); }
+
+        .corazon {
+            position: absolute;
+            pointer-events: none;
+            animation: lluvia 4s linear forwards;
+            z-index: 10;
+        }
+
+        @keyframes lluvia {
+            0% { transform: translateY(-10vh) scale(0); opacity: 1; }
+            100% { transform: translateY(100vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="capa-oscura"></div>
+
+    <div id="mensaje-amor">TE AMO</div>
+
+    <div id="contenido">
+        <h1 id="titulo">Andrea, ¿quieres estar conmigo?</h1>
+        <div id="contador">0</div>
+        <div id="subtitulo"></div>
+        <div id="controles">
+            <button onclick="iniciarHistoria()">¡SÍ Max!</button>
+        </div>
+    </div>
+
+    <audio id="musica" loop>
+        <source src="lana.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const fechaInicio = new Date('2024-06-27T00:00:00');
+        const hoy = new Date();
+        
+        // RECUERDA: Si tus fotos terminan en .jpeg cámbialo aquí
+        const fotos = [
+            'foto1.jpeg', 'foto2.jpeg', 'foto3.jpeg', 'foto4.jpeg', 
+            'foto5.jpeg', 'foto6.jpeg', 'foto7.jpeg', 'foto8.jpeg',
+            'foto9.jpeg', 'foto10.jpeg', 'foto11.jpeg', 'foto12.jpeg', 'foto13.jpeg'
+        ];
+
+        let hitos = [];
+        let tempFecha = new Date(fechaInicio);
+        while (tempFecha < hoy) {
+            tempFecha.setMonth(tempFecha.getMonth() + 1);
+            if (tempFecha <= hoy) {
+                const diff = Math.floor((tempFecha - fechaInicio) / (1000 * 60 * 60 * 24));
+                hitos.push(diff);
+            }
+        }
+
+        const totalDiasHoy = Math.floor((hoy - fechaInicio) / (1000 * 60 * 60 * 24));
+
+        async function iniciarHistoria() {
+            document.getElementById('controles').style.display = 'none';
+            document.getElementById('titulo').innerText = "Nuestra Historia";
+            document.getElementById('musica').play();
+            
+            document.body.style.backgroundImage = `url('${fotos[0]}')`;
+
+            let contadorElemento = document.getElementById('contador');
+            let subtitulo = document.getElementById('subtitulo');
+            let msgAmor = document.getElementById('mensaje-amor');
+            let meses = 0;
+
+            for (let i = 0; i <= totalDiasHoy; i++) {
+                contadorElemento.innerText = i;
+
+                if (hitos.includes(i)) {
+                    meses++;
+                    
+                    // Cambiar foto
+                    if(fotos[meses]) {
+                        document.body.style.backgroundImage = `url('${fotos[meses]}')`;
+                    }
+
+                    // Aparece el "Te Amo ijijij" creciente
+                    msgAmor.style.fontSize = (2 + (meses * 1.5)) + "rem"; // Crece cada mes
+                    msgAmor.style.opacity = "1";
+                    
+                    if (meses === 12) {
+                        subtitulo.innerText = "✨ ¡NUESTRO PRIMER AÑO MI AMOR jijijij! ✨";
+                    } else if (meses > 12) {
+                        subtitulo.innerText = `1 Año y ${meses - 12} mes${meses - 12 > 1 ? 'es' : ''}`;
+                    } else {
+                        subtitulo.innerText = `Mes ${meses}`;
+                    }
+
+                    explosion();
+                    await new Promise(r => setTimeout(r, 2200)); // Pausa romántica
+                    msgAmor.style.opacity = "0";
+                    subtitulo.innerText = "";
+                }
+                await new Promise(r => setTimeout(r, 40)); 
+            }
+
+            document.getElementById('titulo').innerText = "Para siempre, Andrea";
+            msgAmor.style.fontSize = "10rem";
+            msgAmor.style.opacity = "0.3";
+            subtitulo.innerText = "Eres el amor de mi vida, eres lo mas valioso que tengo en mi vida mi amor solo quiero estar contigo el resto de mi vida te amoooooooooooooooooooo muchooooooooooooooooooo muchisimooooooooooooooooooooooooooooooooo no sabes cuanto mi amor.";
+            setInterval(crearCorazon, 150);
+        }
+
+        function crearCorazon() {
+            const c = document.createElement('div');
+            c.classList.add('corazon');
+            c.innerHTML = '❤️';
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.top = '-5vh';
+            c.style.fontSize = (Math.random() * 25 + 15) + 'px';
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 4000);
+        }
+
+        function explosion() {
+            for(let i=0; i<25; i++) setTimeout(crearCorazon, i*40);
+        }
+    </script>
+</body>
+</html>
